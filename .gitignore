@@ -1,0 +1,4 @@
+node_modules/
+shots/
+tools/__pycache__/
+tools/preview.png

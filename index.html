@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andrómeda — el choque de dos galaxias, con un millón de estrellas</title>
+<meta name="description" content="Dentro de unos 4.000 millones de años, la Vía Láctea y Andrómeda chocarán. Una simulación de un millón de estrellas calculada en directo en tu tarjeta gráfica.">
+<meta property="og:title" content="Andrómeda — el choque">
+<meta property="og:description" content="Un millón de estrellas simuladas en directo en tu navegador. Desliza para avanzar 9.000 millones de años.">
+<meta property="og:image" content="https://alexitous.github.io/andromeda/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04050a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='24' cy='34' rx='18' ry='7' fill='%23ffe9d2' transform='rotate(-20 24 34)'/%3E%3Cellipse cx='44' cy='26' rx='14' ry='6' fill='%23ff86a6' transform='rotate(30 44 26)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Manrope:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<div id="loader" role="status">
+  <div class="loader-dots" aria-hidden="true"><i></i><i></i></div>
+  <p class="mono" id="loader-text">Colocando un millón de estrellas…</p>
+</div>
+
+<div class="labels" aria-hidden="true">
+  <div class="tag" id="tag-mw"><span>Vía Láctea</span></div>
+  <div class="tag" id="tag-m31"><span>Andrómeda</span></div>
+  <div class="tag tag-sun" id="tag-sun"><span>El Sol</span></div>
+</div>
+
+<header class="top">
+  <a class="mark mono" href="#intro">ANDRÓMEDA<span>/ el choque</span></a>
+  <nav class="top-actions">
+    <button class="pill mono" id="btn-explore" type="button">Explorar libremente</button>
+    <button class="pill mono" id="btn-sound" type="button" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span>Sonido</button>
+  </nav>
+</header>
+
+<aside class="clock" aria-live="off">
+  <p class="mono clock-k" id="clk-k">Hoy</p>
+  <p class="clock-v" id="clk-v">0</p>
+  <p class="mono clock-u" id="clk-u">millones de años en el futuro</p>
+  <dl class="mono stats">
+    <div><dt>separación</dt><dd id="st-sep">—</dd></div>
+    <div><dt>velocidad relativa</dt><dd id="st-vel">—</dd></div>
+    <div><dt>estrellas simuladas</dt><dd id="st-n">—</dd></div>
+  </dl>
+</aside>
+
+<div class="timeline mono" id="timeline" aria-label="Línea temporal">
+  <div class="tl-track">
+    <div class="tl-fill" id="tl-fill"></div>
+    <div class="tl-ghost" id="tl-ghost"></div>
+    <div class="tl-ticks" id="tl-ticks"></div>
+    <div class="tl-head" id="tl-head"></div>
+  </div>
+</div>
+
+<main id="story">
+  <section id="intro" class="chapter intro" data-i="0">
+    <div class="copy">
+      <p class="kicker mono">Simulación gravitatoria en directo</p>
+      <h1>Cuando<br>Andrómeda<br><em>nos alcance</em></h1>
+      <p class="lede">Dentro de unos 4.000 millones de años, nuestra galaxia y Andrómeda chocarán. Lo que ves es ese choque con <b id="n-intro">un millón de</b> estrellas, calculado ahora mismo por tu tarjeta gráfica.</p>
+      <p class="cue mono"><span class="cue-line"></span>Desliza para avanzar el tiempo</p>
+    </div>
+  </section>
+
+  <section id="c1" class="chapter" data-i="1">
+    <div class="copy">
+      <p class="num mono">01 · Hoy → 2.500 millones de años</p>
+      <h2>Se acerca a<br><em>110 km por segundo</em></h2>
+      <p>Andrómeda está a 2,5 millones de años luz y es la única gran galaxia que viene hacia nosotros. Cada segundo está 110 kilómetros más cerca.</p>
+      <p>Desde el hemisferio norte se ve a simple vista en otoño, como una mancha débil. Es algo más grande que nuestra galaxia.</p>
+    </div>
+  </section>
+
+  <section id="c2" class="chapter" data-i="2">
+    <div class="copy">
+      <p class="num mono">02 · Vista desde el Sol</p>
+      <h2>El cielo de<br><em>la Tierra</em></h2>
+      <p>Estamos ahora en la posición del Sol dentro de la simulación, mirando hacia Andrómeda. A medida que se acerca, crece hasta cruzar el cielo nocturno de lado a lado, por encima de la banda de nuestra propia galaxia.</p>
+    </div>
+  </section>
+
+  <section id="c3" class="chapter" data-i="3">
+    <div class="copy">
+      <p class="num mono">03 · Primer paso</p>
+      <h2>Atravesarse<br><em>sin chocar</em></h2>
+      <p>Las galaxias se cruzan a cientos de kilómetros por segundo, pero entre una estrella y otra hay tanto vacío que prácticamente ninguna choca con otra.</p>
+      <p>Lo que manda es la gravedad del conjunto: cada galaxia deforma a la otra entera.</p>
+    </div>
+  </section>
+
+  <section id="c4" class="chapter" data-i="4">
+    <div class="copy">
+      <p class="num mono">04 · Colas de marea</p>
+      <h2>Brazos de cientos<br>de miles de <em>años luz</em></h2>
+      <p>La gravedad de cada galaxia arranca las estrellas exteriores de la otra y las estira en dos colas inmensas. El gas comprimido enciende brotes de estrellas nuevas, los puntos rosas.</p>
+    </div>
+  </section>
+
+  <section id="c5" class="chapter" data-i="5">
+    <div class="copy">
+      <p class="num mono">05 · La danza</p>
+      <h2>Se frenan y<br><em>vuelven a caer</em></h2>
+      <p>Tras el primer paso se separan, se frenan y vuelven a caer una sobre otra. Cada paso les roba energía de órbita hasta que los dos núcleos se funden.</p>
+    </div>
+  </section>
+
+  <section id="c6" class="chapter" data-i="6">
+    <div class="copy">
+      <p class="num mono">06 · Lactómeda</p>
+      <h2>Una sola<br><em>galaxia elíptica</em></h2>
+      <p>Los brazos espirales desaparecen. Queda una nube de estrellas enorme y redondeada a la que ya se le ha puesto nombre: Lactómeda.</p>
+      <p class="live">¿Y el Sol? En esta simulación acaba a <b id="sun-dist">—</b> del centro. Hoy está a unos 26.000.</p>
+      <p class="fine mono">Para entonces, el propio Sol se habrá hinchado como gigante roja.</p>
+    </div>
+  </section>
+
+  <section id="end" class="chapter end" data-i="7">
+    <div class="copy">
+      <h2>El universo<br><em>no tiene prisa.</em></h2>
+      <p>Acabas de recorrer 8.500 millones de años. Tu tarjeta gráfica ha hecho <b id="steps-total">—</b> pasos de integración sobre cada una de las estrellas.</p>
+      <div class="end-actions">
+        <button class="pill pill-solid mono" id="btn-again" type="button">Volver a hoy</button>
+        <button class="pill mono" id="btn-explore2" type="button">Explorar libremente</button>
+      </div>
+      <p class="credits mono">WebGL2 sin librerías. Estrellas como partículas de prueba en los potenciales de Hernquist de ambos halos (método de Toomre &amp; Toomre, 1972), integradas con salto de rana en la GPU. Órbita inspirada en van der Marel et al. (2012), que sitúan el primer paso hacia los 3.900 millones de años y la fusión hacia los 5.900; aquí ocurren a los 4.300 y ~6.500. Un estudio de 2025 (Sawala et al.) rebaja la probabilidad de choque a ~50 % en los próximos 10.000 millones de años. Los brazos espirales previos al choque y el polvo son un efecto de render.</p>
+    </div>
+  </section>
+</main>
+
+<div id="free" class="free mono" hidden>
+  <div class="free-panel">
+    <div class="free-row">
+      <button class="pill pill-solid" id="btn-play" type="button" aria-pressed="false">Reproducir</button>
+      <label class="sel">vista
+        <select id="sel-view">
+          <option value="com">Centro del choque</option>
+          <option value="mw">Vía Láctea</option>
+          <option value="m31">Andrómeda</option>
+          <option value="sun">Desde el Sol</option>
+        </select>
+      </label>
+    </div>
+    <label>tiempo <output id="o-time"></output><input id="i-time" type="range" min="0" max="9000" value="0"></label>
+    <label>velocidad <output id="o-speed"></output><input id="i-speed" type="range" min="10" max="800" value="200"></label>
+    <div class="free-row">
+      <button class="pill" id="btn-dust" type="button" aria-pressed="true">Polvo</button>
+      <button class="pill" id="btn-labels" type="button" aria-pressed="true">Etiquetas</button>
+      <button class="pill" id="btn-back" type="button">Volver</button>
+    </div>
+  </div>
+  <p class="free-hint">arrastra para orbitar · rueda o pellizca para acercarte</p>
+</div>
+
+<noscript><p class="nojs">Esta página necesita JavaScript y WebGL2.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
